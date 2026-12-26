@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { GuildSwitcherModal } from './components/GuildSwitcherModal';
 import { Layout, type WorkspaceSection } from './components/Layout';
 import { createSampleGuildWorkspace } from './data/sampleGuild';
-import { deleteWorkspace, saveWorkspace, seedIfEmpty } from './lib/db';
+import { deleteWorkspace, replaceAllWorkspaces, saveWorkspace, seedIfEmpty } from './lib/db';
 import type { GuildWorkspace } from './types/workspace';
 import { AnnouncementsView } from './views/AnnouncementsView';
+import { BackupView } from './views/BackupView';
 import { DashboardView } from './views/DashboardView';
 import { EventsView } from './views/EventsView';
 import { PublicDemoPage } from './views/PublicDemoPage';
@@ -96,6 +97,34 @@ export function App() {
     });
   };
 
+  const handleImportAdd = (imported: GuildWorkspace[]) => {
+    setWorkspaces((prev) => [...prev, ...imported]);
+    if (imported[0]) {
+      setActiveId(imported[0].id);
+    }
+    Promise.all(imported.map((ws) => saveWorkspace(ws))).catch((error: unknown) => {
+      setStorageError(error instanceof Error ? error.message : 'Failed to save imported workspaces.');
+    });
+  };
+
+  const handleImportReplace = (imported: GuildWorkspace[]) => {
+    setWorkspaces(imported);
+    setActiveId(imported[0]?.id ?? null);
+    replaceAllWorkspaces(imported).catch((error: unknown) => {
+      setStorageError(error instanceof Error ? error.message : 'Failed to replace local data.');
+    });
+  };
+
+  const handleResetSample = () => {
+    const sample = createSampleGuildWorkspace();
+    setWorkspaces([sample]);
+    setActiveId(sample.id);
+    setSection('dashboard');
+    replaceAllWorkspaces([sample]).catch((error: unknown) => {
+      setStorageError(error instanceof Error ? error.message : 'Failed to reset local data.');
+    });
+  };
+
   if (loading || !activeWorkspace) {
     return (
       <main className="main-area">
@@ -129,6 +158,14 @@ export function App() {
           <ResourcesView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
         ) : section === 'publish' ? (
           <PublishView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : section === 'backup' ? (
+          <BackupView
+            workspaces={workspaces}
+            activeWorkspace={activeWorkspace}
+            onImportAdd={handleImportAdd}
+            onImportReplace={handleImportReplace}
+            onResetSample={handleResetSample}
+          />
         ) : (
           <DashboardView
             workspace={activeWorkspace}
