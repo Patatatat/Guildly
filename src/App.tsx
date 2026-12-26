@@ -4,13 +4,17 @@ import { Layout, type WorkspaceSection } from './components/Layout';
 import { createSampleGuildWorkspace } from './data/sampleGuild';
 import { deleteWorkspace, saveWorkspace, seedIfEmpty } from './lib/db';
 import type { GuildWorkspace } from './types/workspace';
+import { AnnouncementsView } from './views/AnnouncementsView';
+import { DashboardView } from './views/DashboardView';
+import { EventsView } from './views/EventsView';
+import { ResourcesView } from './views/ResourcesView';
 import { RolesView } from './views/RolesView';
 import { RosterView } from './views/RosterView';
 
 export function App() {
   const [workspaces, setWorkspaces] = useState<GuildWorkspace[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [section, setSection] = useState<WorkspaceSection>('roster');
+  const [section, setSection] = useState<WorkspaceSection>('dashboard');
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [storageError, setStorageError] = useState<string | null>(null);
@@ -26,7 +30,8 @@ export function App() {
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        const message = error instanceof Error ? error.message : 'Unable to open local IndexedDB storage.';
+        const message =
+          error instanceof Error ? error.message : 'Unable to open local IndexedDB storage.';
         setStorageError(message);
         const fallback = createSampleGuildWorkspace();
         setWorkspaces([fallback]);
@@ -79,14 +84,26 @@ export function App() {
         activeSection={section}
         onSelectSection={setSection}
         onOpenGuildSwitcher={() => setSwitcherOpen(true)}
-        onGoHome={() => setSection('roster')}
-        onOpenPublicDemo={() => setSection('roster')}
+        onGoHome={() => setSection('dashboard')}
+        onOpenPublicDemo={() => setSection('dashboard')}
       >
         {storageError && <div className="callout callout-warning">{storageError}</div>}
-        {section === 'roles' ? (
-          <RolesView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
-        ) : (
+        {section === 'roster' ? (
           <RosterView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : section === 'roles' ? (
+          <RolesView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : section === 'announcements' ? (
+          <AnnouncementsView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : section === 'events' ? (
+          <EventsView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : section === 'resources' ? (
+          <ResourcesView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : (
+          <DashboardView
+            workspace={activeWorkspace}
+            onNavigate={setSection}
+            onOpenGuildSettings={() => setSwitcherOpen(true)}
+          />
         )}
       </Layout>
 
