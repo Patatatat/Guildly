@@ -221,21 +221,14 @@ export function AnnouncementsView({
               </p>
 
               {ann.internalNotes && (
-                <div
-                  style={{
-                    padding: '0.5rem 0.7rem',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px dashed rgba(245, 158, 11, 0.45)',
-                    background: 'rgba(245, 158, 11, 0.06)',
-                    fontSize: '0.8rem',
-                    color: '#fde68a',
-                  }}
-                >
-                  <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                    <Lock size={11} />
-                    Private note:
-                  </strong>{' '}
-                  {ann.internalNotes}
+                <div className="private-inline-box">
+                  <span>
+                    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                      <Lock size={11} />
+                      Private note:
+                    </strong>{' '}
+                    {ann.internalNotes}
+                  </span>
                 </div>
               )}
             </article>

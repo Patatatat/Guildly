@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6dec3" />
+      <stop offset="50%" stop-color="#faeedc" />
+      <stop offset="100%" stop-color="#e8eee2" />
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87ab94" />
+      <stop offset="100%" stop-color="#6c947d" />
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d8a71" />
+      <stop offset="100%" stop-color="#48715b" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" fill="url(#sky)" />
+  <circle cx="195" cy="78" r="34" fill="#e9b574" opacity="0.88" />
+  <circle cx="195" cy="78" r="52" fill="#e9b574" opacity="0.18" />
+  <!-- Gentle sparkles / stars -->
+  <path d="M92 52l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9Z" fill="#fffaf2" opacity="0.9" />
+  <path d="M1018 58l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5 2.5-7Z" fill="#fffaf2" opacity="0.85" />
+  <circle cx="315" cy="48" r="3" fill="#fffaf2" opacity="0.8" />
+  <circle cx="888" cy="42" r="2.8" fill="#fffaf2" opacity="0.75" />
+  <circle cx="1115" cy="96" r="2.4" fill="#fffaf2" opacity="0.75" />
+  <!-- Rolling distant hills -->
+  <path d="M0 198Q180 128 380 185T790 175T1200 162V260H0V198Z" fill="url(#hillBack)" opacity="0.65" />
+  <!-- Foreground hills -->
+  <path d="M0 220Q160 155 340 212T720 205T1200 188V260H0V220Z" fill="url(#hillFront)" />
+  <!-- Left pine trees -->
+  <g fill="#3f6b54">
+    <path d="M68 134 94 196H42L68 134Z" />
+    <path d="M68 108 89 156H47L68 108Z" />
+    <path d="M114 152 135 204H93L114 152Z" />
+    <path d="M114 130 131 168H97L114 130Z" />
+  </g>
+  <rect x="65" y="194" width="6" height="16" fill="#5b3e2c" />
+  <rect x="111" y="202" width="5" height="14" fill="#5b3e2c" />
+  <!-- Right pine trees -->
+  <g fill="#3f6b54">
+    <path d="M1088 132 1114 196H1062L1088 132Z" />
+    <path d="M1088 106 1109 156H1067L1088 106Z" />
+    <path d="M1142 148 1164 202H1120L1142 148Z" />
+    <path d="M1142 126 1159 166H1125L1142 126Z" />
+  </g>
+  <rect x="1085" y="194" width="6" height="16" fill="#5b3e2c" />
+  <rect x="1139" y="200" width="5" height="14" fill="#5b3e2c" />
+  <!-- Cozy terracotta camp tent -->
+  <path d="M978 214 1018 164l40 50H978Z" fill="#d9754d" stroke="#5b3e2c" stroke-width="2" stroke-linejoin="round" />
+  <path d="M1006 214 1018 182l12 32H1006Z" fill="#5b3e2c" />
+  <path d="M974 214h88" stroke="#48715b" stroke-width="3" stroke-linecap="round" />
+</svg>

@@ -341,19 +341,7 @@ export function RosterView({ workspace, onUpdateWorkspace }: RosterViewProps) {
                 )}
 
                 {(member.privateContact || member.moderationNotes) && (
-                  <div
-                    style={{
-                      padding: '0.55rem 0.7rem',
-                      borderRadius: 'var(--radius-sm)',
-                      border: '1px dashed rgba(245, 158, 11, 0.45)',
-                      background: 'rgba(245, 158, 11, 0.06)',
-                      fontSize: '0.78rem',
-                      color: '#fde68a',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.25rem',
-                    }}
-                  >
+                  <div className="private-inline-box">
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 700 }}>
                       <Lock size={11} />
                       Private (never published)

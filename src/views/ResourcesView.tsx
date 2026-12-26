@@ -202,7 +202,7 @@ export function ResourcesView({ workspace, onUpdateWorkspace }: ResourcesViewPro
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.35rem',
-                      color: '#a5b4fc',
+                      color: 'var(--accent-primary-text)',
                       wordBreak: 'break-all',
                     }}
                   >
@@ -212,21 +212,14 @@ export function ResourcesView({ workspace, onUpdateWorkspace }: ResourcesViewPro
                 )}
 
                 {res.privateNotes && (
-                  <div
-                    style={{
-                      padding: '0.5rem 0.65rem',
-                      borderRadius: 'var(--radius-sm)',
-                      border: '1px dashed rgba(245, 158, 11, 0.45)',
-                      background: 'rgba(245, 158, 11, 0.06)',
-                      fontSize: '0.78rem',
-                      color: '#fde68a',
-                    }}
-                  >
-                    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                      <Lock size={11} />
-                      Private:
-                    </strong>{' '}
-                    {res.privateNotes}
+                  <div className="private-inline-box">
+                    <span>
+                      <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                        <Lock size={11} />
+                        Private:
+                      </strong>{' '}
+                      {res.privateNotes}
+                    </span>
                   </div>
                 )}
 

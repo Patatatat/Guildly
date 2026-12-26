@@ -16,35 +16,35 @@
       "id": "role_owner",
       "name": "Owner",
       "description": "Maintains the guild workspace, schedule, and static public overview.",
-      "color": "#f59e0b",
+      "color": "#c95d36",
       "sortOrder": 1
     },
     {
       "id": "role_officer",
       "name": "Officer",
       "description": "Leads weekly expeditions, mentors recruits, and helps organize events.",
-      "color": "#6366f1",
+      "color": "#3f765c",
       "sortOrder": 2
     },
     {
       "id": "role_moderator",
       "name": "Moderator",
       "description": "Helps keep sessions friendly, accessible, and aligned with community guidelines.",
-      "color": "#10b981",
+      "color": "#2d6a88",
       "sortOrder": 3
     },
     {
       "id": "role_member",
       "name": "Member",
       "description": "Active guild pilot participating in expeditions, crafting, and community runs.",
-      "color": "#38bdf8",
+      "color": "#d99124",
       "sortOrder": 4
     },
     {
       "id": "role_recruit",
       "name": "Recruit",
       "description": "New pilot getting oriented with starter guides and open-invite sessions.",
-      "color": "#a78bfa",
+      "color": "#8b5a7c",
       "sortOrder": 5
     }
   ],

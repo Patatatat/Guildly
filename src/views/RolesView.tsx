@@ -11,14 +11,14 @@ interface RolesViewProps {
 }
 
 const COLOR_SWATCHES = [
-  '#f59e0b',
-  '#6366f1',
-  '#10b981',
-  '#38bdf8',
-  '#a78bfa',
-  '#f43f5e',
-  '#ec4899',
-  '#94a3b8',
+  '#c95d36',
+  '#3f765c',
+  '#d99124',
+  '#2d6a88',
+  '#8b5a7c',
+  '#c23b49',
+  '#6b7c59',
+  '#6e6358',
 ];
 
 export function RolesView({ workspace, onUpdateWorkspace }: RolesViewProps) {
@@ -26,7 +26,7 @@ export function RolesView({ workspace, onUpdateWorkspace }: RolesViewProps) {
   const [editing, setEditing] = useState<GuildRole | null>(null);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [color, setColor] = useState('#6366f1');
+  const [color, setColor] = useState('#c95d36');
   const [sortOrder, setSortOrder] = useState(1);
   const [error, setError] = useState('');
 
@@ -47,7 +47,7 @@ export function RolesView({ workspace, onUpdateWorkspace }: RolesViewProps) {
     setEditing(null);
     setName('');
     setDescription('');
-    setColor('#6366f1');
+    setColor('#c95d36');
     setSortOrder(workspace.roles.length + 1);
     setError('');
     setModalOpen(true);
@@ -239,7 +239,7 @@ export function RolesView({ workspace, onUpdateWorkspace }: RolesViewProps) {
                     height: '2rem',
                     borderRadius: '999px',
                     background: swatch,
-                    border: color === swatch ? '3px solid #ffffff' : '2px solid transparent',
+                    border: color === swatch ? '3px solid #231f1b' : '2px solid transparent',
                     cursor: 'pointer',
                   }}
                 />

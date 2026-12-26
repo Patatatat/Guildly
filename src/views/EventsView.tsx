@@ -290,7 +290,7 @@ export function EventsView({ workspace, onUpdateWorkspace }: EventsViewProps) {
 
                 <div className="card-elevated" style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600 }}>
-                    <CalendarDays size={15} color="#818cf8" aria-hidden="true" />
+                    <CalendarDays size={15} color="var(--accent-primary)" aria-hidden="true" />
                     <span>
                       {schedule.eventStartText} – {schedule.eventEndText}
                     </span>
@@ -321,21 +321,14 @@ export function EventsView({ workspace, onUpdateWorkspace }: EventsViewProps) {
                 </div>
 
                 {ev.internalNotes && (
-                  <div
-                    style={{
-                      padding: '0.5rem 0.7rem',
-                      borderRadius: 'var(--radius-sm)',
-                      border: '1px dashed rgba(245, 158, 11, 0.45)',
-                      background: 'rgba(245, 158, 11, 0.06)',
-                      fontSize: '0.8rem',
-                      color: '#fde68a',
-                    }}
-                  >
-                    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                      <Lock size={11} />
-                      Private note:
-                    </strong>{' '}
-                    {ev.internalNotes}
+                  <div className="private-inline-box">
+                    <span>
+                      <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                        <Lock size={11} />
+                        Private note:
+                      </strong>{' '}
+                      {ev.internalNotes}
+                    </span>
                   </div>
                 )}
               </article>
@@ -594,7 +587,7 @@ export function EventsView({ workspace, onUpdateWorkspace }: EventsViewProps) {
                           )}
                         </div>
                         {att.attendanceNote && (
-                          <div className="field-hint" style={{ color: '#fcd34d' }}>
+                          <div className="field-hint" style={{ color: 'var(--private-text)' }}>
                             Private note: {att.attendanceNote}
                           </div>
                         )}

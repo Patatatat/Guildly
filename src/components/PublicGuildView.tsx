@@ -11,7 +11,7 @@ import {
 import { getInitials, sanitizeColorHex, sanitizeHttpUrl } from '../lib/sanitize';
 import { formatEventDateTime, formatShortDate } from '../lib/timezone';
 import type { PublicGuildSnapshot } from '../types/public';
-import { GuildIcon } from './GuildVisuals';
+import { getHeroBannerStyle, GuildIcon } from './GuildVisuals';
 
 interface PublicGuildViewProps {
   snapshot: PublicGuildSnapshot;
@@ -23,7 +23,10 @@ export function PublicGuildView({ snapshot, compactHeader }: PublicGuildViewProp
 
   return (
     <div className="public-page-frame">
-      <header className={`public-hero banner-${snapshot.guild.banner ?? 'nebula'}`}>
+      <header
+        className={`public-hero banner-${snapshot.guild.banner ?? 'nebula'}`}
+        style={getHeroBannerStyle(snapshot.guild.banner ?? 'nebula')}
+      >
         <div className="public-hero-top">
           {snapshot.guild.icon && (
             <GuildIcon
@@ -173,7 +176,7 @@ export function PublicGuildView({ snapshot, compactHeader }: PublicGuildViewProp
           <div className="card-grid">
             {snapshot.members.map((member) => {
               const role = roleMap.get(member.roleId);
-              const roleColor = role ? sanitizeColorHex(role.color) : '#6366f1';
+              const roleColor = role ? sanitizeColorHex(role.color) : '#c95d36';
               return (
                 <article key={member.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>

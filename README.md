@@ -55,20 +55,22 @@ npm run dev
 
 *(On Windows PowerShell with restricted script execution policy, use `npm.cmd` instead of `npm`.)*
 
-## Design Decisions & PlanVisual Status
+## Design Decisions & PlanVisual Visual Direction
 
-Visual directions, placeholder asset mapping, and the current PlanVisual MCP status are documented honestly in [`docs/design-decisions.md`](docs/design-decisions.md).
+Guildly uses the approved **Direction B — Friendly Community Clubhouse** visual direction (warm cream canvas, rounded white cards, terracotta and sage accents, cozy crest emblem, and sunset-sage clubhouse banner), chosen from three directions presented on our PlanVisual board:
 
-- `planvisual` is configured at `https://planitvisually.com/mcp` in the local Antigravity MCP config, but was not authorized in the initial build session.
-- Custom geometric SVG icons and CSS gradient banners are used as clearly labeled placeholders until PlanVisual authorization is completed and approved assets are exported.
+- **PlanVisual Board:** https://planitvisually.com/b/guildly-visual-direction
+- **Decision Log & Asset Inventory:** [`docs/design-decisions.md`](docs/design-decisions.md)
+- Directions A (Modern Gaming Guild Dashboard) and C (Minimal Event-and-Roster Organizer) are preserved on the PlanVisual board.
+
+![Guildly Direction B Friendly Community Clubhouse Concept](public/assets/direction-b-concept.jpg)
 
 ## Project Status & Known Limitations
 
-- **Status:** MVP complete (`v0.1.0`) — Milestones 1–6 implemented, tested, and configured for GitHub Pages.
+- **Status:** MVP complete (`v0.1.0`) — Milestones 1–6 implemented, Direction B theme and assets applied, tested, and deployed to GitHub Pages.
 - **Known Limitations:**
   - Data lives inside a single browser's IndexedDB unless exported/imported as JSON.
   - No multi-user real-time editing, authentication, Discord integration, or automated notifications.
-  - Screenshots/illustrations on the landing page currently use live interactive mockups and SVG placeholders pending PlanVisual MCP sign-in.
 
 ## Contributing
 

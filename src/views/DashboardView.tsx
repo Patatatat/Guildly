@@ -15,7 +15,7 @@ import {
 import { formatEventDateTime, formatShortDate } from '../lib/timezone';
 import type { GuildWorkspace } from '../types/workspace';
 import type { WorkspaceSection } from '../components/Layout';
-import { GuildIcon } from '../components/GuildVisuals';
+import { getHeroBannerStyle, GuildIcon } from '../components/GuildVisuals';
 
 interface DashboardViewProps {
   workspace: GuildWorkspace;
@@ -67,7 +67,10 @@ export function DashboardView({
 
   return (
     <>
-      <div className={`public-hero banner-${workspace.banner}`}>
+      <div
+        className={`public-hero banner-${workspace.banner}`}
+        style={getHeroBannerStyle(workspace.banner)}
+      >
         <div className="public-hero-top">
           <GuildIcon preset={workspace.icon} banner={workspace.banner} size="lg" />
           <div style={{ flex: 1, minWidth: 220 }}>
@@ -254,7 +257,7 @@ export function DashboardView({
                 <div key={ann.id} className="card-elevated">
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                      {ann.pinned && <Pin size={13} color="#f59e0b" aria-label="Pinned" />}
+                      {ann.pinned && <Pin size={13} color="var(--accent-primary)" aria-label="Pinned" />}
                       {ann.title}
                     </strong>
                     <span className={`badge ${ann.isPublic ? 'badge-public' : 'badge-private'}`}>

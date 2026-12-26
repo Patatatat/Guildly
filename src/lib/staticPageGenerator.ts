@@ -95,7 +95,7 @@ export function generateStandalonePublicHtml(snapshot: PublicGuildSnapshot): str
             ${snapshot.members
               .map((m) => {
                 const role = roleMap.get(m.roleId);
-                const color = role ? sanitizeColorHex(role.color) : '#6366f1';
+                const color = role ? sanitizeColorHex(role.color) : '#c95d36';
                 const avatar = escapeHtml(m.avatar ?? getInitials(m.displayName));
                 const links = (m.profileLinks ?? [])
                   .map((lnk) => {
@@ -157,37 +157,37 @@ export function generateStandalonePublicHtml(snapshot: PublicGuildSnapshot): str
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title} — Public Guild Page</title>
   <style>
-    :root { color-scheme: dark; }
+    :root { color-scheme: light; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b1120; color: #f1f5f9; line-height: 1.55; }
-    a { color: #a5b4fc; text-decoration: none; }
+    body { margin: 0; font-family: "Nunito Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: #faf7f2; color: #231f1b; line-height: 1.55; }
+    a { color: #a94725; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .container { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; display: flex; flex-direction: column; gap: 1.75rem; }
-    .hero { border-radius: 18px; border: 1px solid #334666; padding: 2rem; background: radial-gradient(circle at 20% 20%, rgba(99,102,241,0.45), transparent 55%), linear-gradient(135deg, #131b35, #0f172a); }
-    .hero.emerald { background: radial-gradient(circle at 20% 20%, rgba(16,185,129,0.45), transparent 55%), linear-gradient(135deg, #0b2421, #0f172a); }
-    .hero.amber { background: radial-gradient(circle at 20% 20%, rgba(245,158,11,0.4), transparent 55%), linear-gradient(135deg, #271a0d, #0f172a); }
-    .hero.ocean { background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.42), transparent 55%), linear-gradient(135deg, #0c1f35, #0f172a); }
-    .hero.crimson { background: radial-gradient(circle at 20% 20%, rgba(244,63,94,0.42), transparent 55%), linear-gradient(135deg, #271020, #0f172a); }
-    .hero.slate { background: linear-gradient(135deg, #1e293b, #0f172a); }
-    .hero h1 { margin: 0 0 0.65rem; font-size: clamp(1.75rem, 3.5vw, 2.4rem); }
-    .hero p { margin: 0.75rem 0 0; color: #cbd5e1; max-width: 68ch; }
-    .section h2 { margin: 0 0 0.85rem; font-size: 1.25rem; }
+    .hero { border-radius: 20px; border: 1px solid #d3c5b2; padding: 2rem; background: radial-gradient(circle at 18% 22%, rgba(233,181,116,0.48), transparent 55%), radial-gradient(circle at 82% 85%, rgba(95,141,117,0.34), transparent 55%), linear-gradient(135deg, #f8ecdc 0%, #eaf0e5 100%); box-shadow: 0 2px 10px rgba(45,34,22,0.06); }
+    .hero.emerald { background: radial-gradient(circle at 18% 25%, rgba(95,141,117,0.32), transparent 55%), linear-gradient(135deg, #eaf3ed, #f5efe6); }
+    .hero.amber { background: radial-gradient(circle at 20% 20%, rgba(233,181,116,0.42), transparent 55%), linear-gradient(135deg, #f9ebd8, #faf3e8); }
+    .hero.ocean { background: radial-gradient(circle at 18% 20%, rgba(103,160,186,0.3), transparent 55%), linear-gradient(135deg, #e7f1f5, #f2f5f0); }
+    .hero.crimson { background: radial-gradient(circle at 22% 20%, rgba(217,117,77,0.28), transparent 55%), linear-gradient(135deg, #f8e8e6, #f6eff2); }
+    .hero.slate { background: linear-gradient(135deg, #f2ece4, #faf7f2); }
+    .hero h1 { margin: 0 0 0.65rem; font-size: clamp(1.75rem, 3.5vw, 2.4rem); color: #2c2017; }
+    .hero p { margin: 0.75rem 0 0; color: #4e463e; max-width: 68ch; }
+    .section h2 { margin: 0 0 0.85rem; font-size: 1.25rem; color: #2c2017; }
     .stack { display: flex; flex-direction: column; gap: 0.85rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
-    .card { background: #111827; border: 1px solid #24324a; border-radius: 12px; padding: 1.1rem; }
-    .card h3 { margin: 0.35rem 0; font-size: 1.05rem; }
-    .card p { margin: 0.35rem 0 0; color: #cbd5e1; font-size: 0.92rem; }
+    .card { background: #ffffff; border: 1px solid #e5dccf; border-radius: 14px; padding: 1.15rem; box-shadow: 0 2px 10px rgba(45,34,22,0.05); }
+    .card h3 { margin: 0.35rem 0; font-size: 1.05rem; color: #231f1b; }
+    .card p { margin: 0.35rem 0 0; color: #4e463e; font-size: 0.92rem; }
     .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-    .badge { display: inline-flex; padding: 0.16rem 0.52rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: rgba(148,163,184,0.16); border: 1px solid rgba(148,163,184,0.28); color: #e2e8f0; }
-    .badge.accent { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.45); color: #c7d2fe; }
-    .badge.green { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
-    .muted { color: #94a3b8; font-size: 0.82rem; }
+    .badge { display: inline-flex; padding: 0.18rem 0.56rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #f5efe6; border: 1px solid #e5dccf; color: #4e463e; }
+    .badge.accent { background: rgba(201,93,54,0.12); border-color: rgba(201,93,54,0.3); color: #8c3718; }
+    .badge.green { background: rgba(63,118,92,0.13); border-color: rgba(63,118,92,0.3); color: #234d3a; }
+    .muted { color: #6e6358; font-size: 0.82rem; }
     .member-top { display: flex; gap: 0.75rem; align-items: center; }
-    .avatar { width: 2.3rem; height: 2.3rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; background: #172033; border: 2px solid #6366f1; flex-shrink: 0; }
-    .role-pill { display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.14rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; border: 1px solid #334666; }
+    .avatar { width: 2.35rem; height: 2.35rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: #f5efe6; border: 2.5px solid #c95d36; color: #231f1b; flex-shrink: 0; }
+    .role-pill { display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.14rem 0.54rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #ffffff; border: 1px solid #d3c5b2; color: #231f1b; }
     .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; display: inline-block; }
-    .time { font-weight: 600; color: #e2e8f0; }
-    footer { border-top: 1px solid #24324a; padding-top: 1.25rem; color: #94a3b8; font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .time { font-weight: 700; color: #2c2017; }
+    footer { border-top: 1px solid #e5dccf; padding-top: 1.25rem; color: #6e6358; font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
   </style>
 </head>
 <body>

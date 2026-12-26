@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import type { GuildWorkspace } from '../types/workspace';
-import { GuildIcon } from './GuildVisuals';
+import { ClubhouseCrest, GuildIcon } from './GuildVisuals';
 
 export type WorkspaceSection =
   | 'dashboard'
@@ -86,7 +86,7 @@ export function Layout({
           Menu
         </button>
         <span className="brand-link">
-          <GuildIcon preset={workspace.icon} banner={workspace.banner} />
+          <ClubhouseCrest size={28} />
           <span>Guildly</span>
         </span>
         <span className={`badge ${workspace.publicVisibility === 'public' ? 'badge-public' : 'badge-private'}`}>
@@ -109,7 +109,7 @@ export function Layout({
               style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer' }}
               onClick={onGoHome}
             >
-              <GuildIcon preset="shield" banner="nebula" />
+              <ClubhouseCrest size={34} />
               <span>Guildly</span>
             </button>
             <button

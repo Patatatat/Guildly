@@ -58,7 +58,7 @@ export function PublicDemoPage({ onGoHome, onOpenApp }: PublicDemoPageProps) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <ShieldCheck size={18} color="#10b981" aria-hidden="true" />
+            <ShieldCheck size={18} color="var(--accent-emerald)" aria-hidden="true" />
             <strong style={{ fontSize: '0.95rem' }}>
               Static Public Guild Demo (sanitized snapshot JSON)
             </strong>

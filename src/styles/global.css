@@ -12,12 +12,12 @@ body {
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: #a5b4fc;
+  color: #a94725;
   text-decoration: none;
 }
 
@@ -74,7 +74,7 @@ textarea {
 }
 
 .sidebar {
-  background: var(--bg-surface);
+  background: var(--bg-sidebar);
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -98,8 +98,8 @@ textarea {
   align-items: center;
   gap: 0.65rem;
   color: var(--text-primary);
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 800;
+  font-size: 1.18rem;
   letter-spacing: -0.02em;
 }
 
@@ -108,7 +108,7 @@ textarea {
 }
 
 .workspace-switcher {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.7rem 0.8rem;
@@ -118,11 +118,12 @@ textarea {
   cursor: pointer;
   width: 100%;
   text-align: left;
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .workspace-switcher:hover {
-  background: var(--bg-surface-hover);
+  background: var(--bg-input);
   border-color: var(--border-strong);
 }
 
@@ -133,8 +134,9 @@ textarea {
 
 .workspace-switcher-name {
   display: block;
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -143,7 +145,7 @@ textarea {
 .workspace-switcher-sub {
   display: block;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -152,7 +154,7 @@ textarea {
 .nav-group {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .nav-label {
@@ -162,14 +164,14 @@ textarea {
   text-transform: uppercase;
   color: var(--text-muted);
   padding: 0 0.65rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.58rem 0.7rem;
+  padding: 0.6rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -177,7 +179,7 @@ textarea {
   cursor: pointer;
   width: 100%;
   text-align: left;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9rem;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -189,15 +191,15 @@ textarea {
 
 .nav-item.active {
   background: var(--accent-primary-soft);
-  color: #e0e7ff;
-  border-color: rgba(99, 102, 241, 0.45);
+  color: var(--accent-primary-text);
+  border-color: rgba(201, 93, 54, 0.32);
 }
 
 .sidebar-footer {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-subtle);
 }
@@ -207,11 +209,12 @@ textarea {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.75rem;
-  color: var(--text-muted);
-  background: var(--bg-input);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.45rem 0.65rem;
+  padding: 0.48rem 0.65rem;
 }
 
 .mobile-header {
@@ -219,7 +222,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  background: var(--bg-surface);
+  background: var(--bg-sidebar);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
@@ -253,9 +256,10 @@ textarea {
 
 .page-title {
   margin: 0;
-  font-size: 1.65rem;
-  font-weight: 700;
+  font-size: 1.7rem;
+  font-weight: 800;
   letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
@@ -278,20 +282,22 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.55rem 0.95rem;
+  padding: 0.56rem 0.98rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-weight: 600;
   font-size: 0.875rem;
   cursor: pointer;
+  box-shadow: 0 1px 2px rgba(45, 34, 22, 0.04);
   transition: background 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--bg-surface-hover);
+  background: var(--bg-surface-elevated);
+  border-color: #bfa98e;
   text-decoration: none;
 }
 
@@ -312,28 +318,30 @@ textarea {
 }
 
 .btn-emerald {
-  background: #059669;
-  border-color: #059669;
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
   color: #ffffff;
 }
 
 .btn-emerald:hover:not(:disabled) {
-  background: #047857;
+  background: var(--accent-emerald-hover);
+  border-color: var(--accent-emerald-hover);
 }
 
 .btn-danger {
   background: var(--accent-rose-soft);
-  border-color: rgba(244, 63, 94, 0.45);
-  color: #fda4af;
+  border-color: rgba(194, 59, 73, 0.35);
+  color: var(--accent-rose-text);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: rgba(244, 63, 94, 0.25);
+  background: rgba(194, 59, 73, 0.2);
 }
 
 .btn-ghost {
   background: transparent;
   border-color: transparent;
+  box-shadow: none;
   color: var(--text-secondary);
 }
 
@@ -343,7 +351,7 @@ textarea {
 }
 
 .btn-sm {
-  padding: 0.38rem 0.7rem;
+  padding: 0.4rem 0.75rem;
   font-size: 0.8125rem;
 }
 
@@ -372,10 +380,11 @@ textarea {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .card-elevated {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1rem;
@@ -392,8 +401,9 @@ textarea {
 
 .card-title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -409,25 +419,27 @@ textarea {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .stat-label {
   color: var(--text-muted);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
 .stat-value {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.8rem;
+  font-weight: 800;
   letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .stat-meta {
@@ -452,59 +464,60 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.18rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid transparent;
   white-space: nowrap;
 }
 
 .badge-public {
   background: var(--accent-emerald-soft);
-  color: #6ee7b7;
-  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--accent-emerald-text);
+  border-color: rgba(63, 118, 92, 0.3);
 }
 
 .badge-private {
   background: var(--accent-amber-soft);
-  color: #fcd34d;
-  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--private-text);
+  border-color: rgba(180, 105, 14, 0.35);
 }
 
 .badge-info {
   background: var(--accent-sky-soft);
-  color: #7dd3fc;
-  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--accent-sky-text);
+  border-color: rgba(45, 106, 136, 0.28);
 }
 
 .badge-neutral {
-  background: rgba(148, 163, 184, 0.14);
+  background: var(--bg-surface-elevated);
   color: var(--text-secondary);
-  border-color: rgba(148, 163, 184, 0.25);
+  border-color: var(--border-subtle);
 }
 
 .badge-danger {
   background: var(--accent-rose-soft);
-  color: #fda4af;
-  border-color: rgba(244, 63, 94, 0.35);
+  color: var(--accent-rose-text);
+  border-color: rgba(194, 59, 73, 0.3);
 }
 
 .role-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.18rem 0.58rem;
+  padding: 0.18rem 0.62rem;
   border-radius: 999px;
   font-size: 0.74rem;
-  font-weight: 600;
-  background: rgba(15, 23, 42, 0.75);
+  font-weight: 700;
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
+  color: var(--text-primary);
 }
 
 .role-dot {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.52rem;
+  height: 0.52rem;
   border-radius: 999px;
   display: inline-block;
   flex-shrink: 0;
@@ -515,12 +528,13 @@ textarea {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.9rem 1.05rem;
+  padding: 0.92rem 1.08rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
   font-size: 0.875rem;
   color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
 }
 
 .callout strong {
@@ -528,26 +542,39 @@ textarea {
 }
 
 .callout-info {
-  border-color: rgba(99, 102, 241, 0.4);
-  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(201, 93, 54, 0.3);
+  background: #fdf3ec;
+  color: #4e463e;
 }
 
 .callout-warning {
-  border-color: rgba(245, 158, 11, 0.45);
-  background: rgba(245, 158, 11, 0.1);
-  color: #fde68a;
+  border-color: rgba(180, 105, 14, 0.42);
+  background: var(--private-bg);
+  color: var(--private-text);
+}
+
+.callout-warning strong {
+  color: #633504;
 }
 
 .callout-success {
-  border-color: rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.1);
-  color: #a7f3d0;
+  border-color: rgba(63, 118, 92, 0.35);
+  background: #eef5f1;
+  color: var(--accent-emerald-text);
+}
+
+.callout-success strong {
+  color: #193b2c;
 }
 
 .callout-danger {
-  border-color: rgba(244, 63, 94, 0.45);
-  background: rgba(244, 63, 94, 0.1);
-  color: #fecdd3;
+  border-color: rgba(194, 59, 73, 0.38);
+  background: #fdf1f2;
+  color: var(--accent-rose-text);
+}
+
+.callout-danger strong {
+  color: #6f121d;
 }
 
 /* Forms */
@@ -572,7 +599,7 @@ textarea {
 .field label,
 .field-label {
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -580,13 +607,13 @@ textarea {
 }
 
 .field-hint {
-  font-size: 0.75rem;
+  font-size: 0.77rem;
   color: var(--text-muted);
 }
 
 .field-error {
   font-size: 0.78rem;
-  color: #fda4af;
+  color: var(--accent-rose-text);
 }
 
 .input,
@@ -596,7 +623,7 @@ textarea {
   background: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.55rem 0.72rem;
+  padding: 0.55rem 0.75rem;
   color: var(--text-primary);
   transition: border-color 0.15s ease;
 }
@@ -609,7 +636,7 @@ textarea {
 .input:hover,
 .select:hover,
 .textarea:hover {
-  border-color: #4b628c;
+  border-color: #bfa98e;
 }
 
 .checkbox-row {
@@ -632,8 +659,8 @@ textarea {
   margin: 0;
   padding: 0.95rem;
   border-radius: var(--radius-md);
-  border: 1px dashed rgba(245, 158, 11, 0.55);
-  background: rgba(245, 158, 11, 0.06);
+  border: 1.5px dashed var(--private-border);
+  background: var(--private-bg);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -644,11 +671,23 @@ textarea {
   align-items: center;
   gap: 0.35rem;
   padding: 0 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #fcd34d;
+  color: var(--private-text);
+}
+
+.private-inline-box {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--private-border);
+  background: var(--private-bg);
+  font-size: 0.79rem;
+  color: var(--private-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
 }
 
 /* Filters / Toolbar */
@@ -680,16 +719,16 @@ textarea {
 
 /* Avatars & Guild Visuals */
 .avatar {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.45rem;
+  height: 2.45rem;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 800;
+  font-size: 0.84rem;
   background: var(--bg-surface-elevated);
-  border: 2px solid var(--border-strong);
+  border: 2.5px solid var(--border-strong);
   color: var(--text-primary);
   flex-shrink: 0;
 }
@@ -702,7 +741,9 @@ textarea {
   align-items: center;
   justify-content: center;
   color: #ffffff;
+  background: linear-gradient(135deg, #c95d36 0%, #3f765c 100%);
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(45, 34, 22, 0.14);
 }
 
 .guild-icon-box.lg {
@@ -711,39 +752,61 @@ textarea {
   border-radius: var(--radius-lg);
 }
 
+.guild-icon-box.icon-emerald {
+  background: linear-gradient(135deg, #3f765c 0%, #2d6a88 100%);
+}
+
+.guild-icon-box.icon-amber {
+  background: linear-gradient(135deg, #d99124 0%, #c95d36 100%);
+}
+
+.guild-icon-box.icon-ocean {
+  background: linear-gradient(135deg, #2d6a88 0%, #3f765c 100%);
+}
+
+.guild-icon-box.icon-crimson {
+  background: linear-gradient(135deg, #c23b49 0%, #8b5a7c 100%);
+}
+
+.guild-icon-box.icon-slate {
+  background: linear-gradient(135deg, #5c5349 0%, #3a342e 100%);
+}
+
+/* Friendly Community Clubhouse Hero Banners (WCAG AA dark ink on warm sunlit grounds) */
 .banner-nebula {
-  background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.55), transparent 55%),
-    radial-gradient(circle at 80% 30%, rgba(16, 185, 129, 0.4), transparent 50%),
-    linear-gradient(135deg, #131b35 0%, #0f172a 100%);
+  background: linear-gradient(180deg, rgba(250, 238, 220, 0.82) 0%, rgba(232, 238, 226, 0.9) 100%),
+    radial-gradient(circle at 18% 20%, rgba(233, 181, 116, 0.45), transparent 55%),
+    radial-gradient(circle at 82% 85%, rgba(95, 141, 117, 0.35), transparent 55%),
+    #f6ebd9;
 }
 
 .banner-emerald {
-  background: radial-gradient(circle at 18% 25%, rgba(16, 185, 129, 0.5), transparent 55%),
-    radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.3), transparent 50%),
-    linear-gradient(135deg, #0b2421 0%, #0f172a 100%);
+  background: radial-gradient(circle at 18% 25%, rgba(95, 141, 117, 0.32), transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(169, 204, 182, 0.45), transparent 50%),
+    linear-gradient(135deg, #eaf3ed 0%, #f5efe6 100%);
 }
 
 .banner-amber {
-  background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.45), transparent 55%),
-    radial-gradient(circle at 80% 70%, rgba(244, 63, 94, 0.28), transparent 50%),
-    linear-gradient(135deg, #271a0d 0%, #0f172a 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(233, 181, 116, 0.42), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(217, 117, 77, 0.25), transparent 50%),
+    linear-gradient(135deg, #f9ebd8 0%, #faf3e8 100%);
 }
 
 .banner-slate {
-  background: radial-gradient(circle at 20% 20%, rgba(148, 163, 184, 0.32), transparent 55%),
-    linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(166, 152, 134, 0.25), transparent 55%),
+    linear-gradient(135deg, #f2ece4 0%, #faf7f2 100%);
 }
 
 .banner-crimson {
-  background: radial-gradient(circle at 22% 20%, rgba(244, 63, 94, 0.45), transparent 55%),
-    radial-gradient(circle at 85% 65%, rgba(168, 85, 247, 0.32), transparent 55%),
-    linear-gradient(135deg, #271020 0%, #0f172a 100%);
+  background: radial-gradient(circle at 22% 20%, rgba(217, 117, 77, 0.28), transparent 55%),
+    radial-gradient(circle at 85% 65%, rgba(164, 118, 148, 0.25), transparent 55%),
+    linear-gradient(135deg, #f8e8e6 0%, #f6eff2 100%);
 }
 
 .banner-ocean {
-  background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.48), transparent 55%),
-    radial-gradient(circle at 82% 70%, rgba(99, 102, 241, 0.38), transparent 50%),
-    linear-gradient(135deg, #0c1f35 0%, #0f172a 100%);
+  background: radial-gradient(circle at 18% 20%, rgba(103, 160, 186, 0.3), transparent 55%),
+    radial-gradient(circle at 82% 70%, rgba(95, 141, 117, 0.25), transparent 50%),
+    linear-gradient(135deg, #e7f1f5 0%, #f2f5f0 100%);
 }
 
 /* Lists & Empty states */
@@ -757,7 +820,8 @@ textarea {
   text-align: center;
   padding: 2.5rem 1.25rem;
   color: var(--text-muted);
-  border: 1px dashed var(--border-strong);
+  background: var(--bg-surface);
+  border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-lg);
 }
 
@@ -770,7 +834,7 @@ textarea {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.76);
+  background: rgba(35, 31, 27, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -802,12 +866,14 @@ textarea {
   justify-content: space-between;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
 }
 
 .modal-title {
   margin: 0;
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--text-primary);
 }
 
 .modal-body {
@@ -821,20 +887,20 @@ textarea {
   gap: 0.6rem;
   padding: 0.9rem 1.25rem;
   border-top: 1px solid var(--border-subtle);
-  background: rgba(11, 17, 32, 0.5);
+  background: var(--bg-canvas);
 }
 
 /* Code / JSON Preview */
 .json-preview {
   margin: 0;
   padding: 1rem;
-  background: #070d19;
-  border: 1px solid var(--border-subtle);
+  background: #231f1b;
+  border: 1px solid #3a332b;
   border-radius: var(--radius-md);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.55;
-  color: #cbd5e1;
+  color: #f5efe6;
   overflow-x: auto;
   max-height: 540px;
   overflow-y: auto;
@@ -843,20 +909,20 @@ textarea {
 
 .tabs {
   display: inline-flex;
-  background: var(--bg-input);
+  background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.2rem;
+  padding: 0.22rem;
   gap: 0.2rem;
 }
 
 .tab-btn {
   padding: 0.42rem 0.85rem;
-  border-radius: 5px;
+  border-radius: 6px;
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.8125rem;
   cursor: pointer;
 }
@@ -888,6 +954,15 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.public-hero.with-illustration {
+  background-size: cover;
+  background-position: center;
 }
 
 .public-hero-top {
@@ -902,6 +977,7 @@ textarea {
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   letter-spacing: -0.025em;
+  color: #2c2017;
 }
 
 .public-meta-row {
@@ -919,10 +995,11 @@ textarea {
 .public-section-title {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  color: var(--text-primary);
 }
 
 /* Landing Page */
@@ -952,18 +1029,19 @@ textarea {
 .landing-hero {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 2.5rem;
+  padding: 3rem 1.5rem 2.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 2.5rem;
   align-items: center;
 }
 
 .landing-hero h1 {
   margin: 0.75rem 0 1rem;
-  font-size: clamp(2.2rem, 4.4vw, 3.35rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.2rem, 4.3vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #2b2118;
 }
 
 .landing-hero p {
@@ -979,6 +1057,14 @@ textarea {
   flex-wrap: wrap;
 }
 
+.concept-showcase-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
 .landing-section {
   max-width: 1120px;
   margin: 0 auto;
@@ -987,8 +1073,10 @@ textarea {
 
 .landing-section h2 {
   margin: 0 0 0.45rem;
-  font-size: 1.6rem;
+  font-size: 1.65rem;
+  font-weight: 800;
   letter-spacing: -0.025em;
+  color: #2b2118;
 }
 
 .landing-section-sub {
@@ -1018,7 +1106,7 @@ textarea {
 
   .landing-hero {
     grid-template-columns: 1fr;
-    padding-top: 2rem;
+    padding-top: 1.75rem;
   }
 }
 
@@ -1050,7 +1138,7 @@ textarea {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.7);
+    background: rgba(35, 31, 27, 0.45);
     z-index: 50;
   }
 

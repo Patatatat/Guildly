@@ -40,7 +40,7 @@ export function sanitizeText(value: unknown, fallback = ''): string {
   return value.trim();
 }
 
-export function sanitizeColorHex(value: unknown, fallback = '#6366f1'): string {
+export function sanitizeColorHex(value: unknown, fallback = '#c95d36'): string {
   if (typeof value !== 'string') {
     return fallback;
   }

@@ -25,11 +25,11 @@ interface GuildSwitcherModalProps {
 type Mode = 'list' | 'create' | 'edit';
 
 const DEFAULT_ROLES = [
-  { id: 'role_owner', name: 'Owner', description: 'Maintains the workspace and static public page.', color: '#f59e0b', sortOrder: 1 },
-  { id: 'role_officer', name: 'Officer', description: 'Coordinates events and mentors members.', color: '#6366f1', sortOrder: 2 },
-  { id: 'role_moderator', name: 'Moderator', description: 'Supports community guidelines and welcoming sessions.', color: '#10b981', sortOrder: 3 },
-  { id: 'role_member', name: 'Member', description: 'Active community participant.', color: '#38bdf8', sortOrder: 4 },
-  { id: 'role_recruit', name: 'Recruit', description: 'New member getting oriented.', color: '#a78bfa', sortOrder: 5 },
+  { id: 'role_owner', name: 'Owner', description: 'Maintains the workspace and static public page.', color: '#c95d36', sortOrder: 1 },
+  { id: 'role_officer', name: 'Officer', description: 'Coordinates events and mentors members.', color: '#3f765c', sortOrder: 2 },
+  { id: 'role_moderator', name: 'Moderator', description: 'Supports community guidelines and welcoming sessions.', color: '#2d6a88', sortOrder: 3 },
+  { id: 'role_member', name: 'Member', description: 'Active community participant.', color: '#d99124', sortOrder: 4 },
+  { id: 'role_recruit', name: 'Recruit', description: 'New member getting oriented.', color: '#8b5a7c', sortOrder: 5 },
 ];
 
 export function GuildSwitcherModal({
@@ -163,7 +163,7 @@ export function GuildSwitcherModal({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.85rem',
-                    borderColor: isCurrent ? 'rgba(99, 102, 241, 0.6)' : undefined,
+                    borderColor: isCurrent ? 'var(--accent-primary)' : undefined,
                   }}
                 >
                   <GuildIcon preset={ws.icon} banner={ws.banner} />
@@ -309,7 +309,7 @@ export function GuildSwitcherModal({
 
           <div className="form-grid-2">
             <div className="field">
-              <label htmlFor="guild-icon">Emblem icon (placeholder)</label>
+              <label htmlFor="guild-icon">Emblem icon</label>
               <select
                 id="guild-icon"
                 className="select"
@@ -324,7 +324,7 @@ export function GuildSwitcherModal({
               </select>
             </div>
             <div className="field">
-              <label htmlFor="guild-banner">Banner theme (placeholder)</label>
+              <label htmlFor="guild-banner">Banner theme</label>
               <select
                 id="guild-banner"
                 className="select"

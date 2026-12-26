@@ -1,46 +1,58 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg-canvas: #0b1120;
-  --bg-surface: #111827;
-  --bg-surface-elevated: #172033;
-  --bg-surface-hover: #1e293b;
-  --bg-input: #0d1526;
+  --bg-canvas: #faf7f2;
+  --bg-sidebar: #f4ede3;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f5efe6;
+  --bg-surface-hover: #ece3d6;
+  --bg-input: #fffdf9;
 
-  --border-subtle: #24324a;
-  --border-strong: #334666;
-  --border-focus: #818cf8;
+  --border-subtle: #e5dccf;
+  --border-strong: #d3c5b2;
+  --border-focus: #c95d36;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #231f1b;
+  --text-secondary: #4e463e;
+  --text-muted: #6e6358;
 
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #4f46e5;
-  --accent-primary-soft: rgba(99, 102, 241, 0.16);
+  --accent-primary: #c95d36;
+  --accent-primary-hover: #b04d2a;
+  --accent-primary-soft: rgba(201, 93, 54, 0.12);
+  --accent-primary-text: #8c3718;
 
-  --accent-emerald: #10b981;
-  --accent-emerald-soft: rgba(16, 185, 129, 0.15);
-  --accent-amber: #f59e0b;
-  --accent-amber-soft: rgba(245, 158, 11, 0.14);
-  --accent-rose: #f43f5e;
-  --accent-rose-soft: rgba(244, 63, 94, 0.15);
-  --accent-sky: #38bdf8;
-  --accent-sky-soft: rgba(56, 189, 248, 0.14);
+  --accent-emerald: #3f765c;
+  --accent-emerald-hover: #33624c;
+  --accent-emerald-soft: rgba(63, 118, 92, 0.13);
+  --accent-emerald-text: #234d3a;
 
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --accent-amber: #b4690e;
+  --accent-amber-soft: rgba(217, 145, 36, 0.16);
+  --private-bg: #fef7e8;
+  --private-border: rgba(180, 105, 14, 0.55);
+  --private-text: #7c4408;
+
+  --accent-rose: #c23b49;
+  --accent-rose-soft: rgba(194, 59, 73, 0.12);
+  --accent-rose-text: #8f1c29;
+
+  --accent-sky: #2d6a88;
+  --accent-sky-soft: rgba(45, 106, 136, 0.12);
+  --accent-sky-text: #1e4f68;
+
+  --font-sans: "Nunito Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-sm: 0 2px 10px rgba(45, 34, 22, 0.06);
+  --shadow-md: 0 14px 36px rgba(45, 34, 22, 0.14);
 
-  --sidebar-width: 264px;
+  --sidebar-width: 268px;
   --max-content-width: 1180px;
 }
