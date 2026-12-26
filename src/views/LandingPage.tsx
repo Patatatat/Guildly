@@ -1,0 +1,315 @@
+import {
+  Archive,
+  BookOpen,
+  CalendarClock,
+  Code2,
+  ExternalLink,
+  Eye,
+  Globe,
+  HardDrive,
+  LayoutDashboard,
+  Lock,
+  Megaphone,
+  Palette,
+  ShieldCheck,
+  Terminal,
+  Users,
+} from 'lucide-react';
+import { GuildIcon } from '../components/GuildVisuals';
+
+interface LandingPageProps {
+  onOpenApp: () => void;
+  onOpenPublicDemo: () => void;
+}
+
+const FEATURES = [
+  {
+    icon: Users,
+    title: 'Roster & Configurable Roles',
+    body: 'Organize members, avatars, preferred play times, bios, and custom role labels without a bloated permission engine.',
+  },
+  {
+    icon: CalendarClock,
+    title: 'Time-Zone-Aware Events & RSVPs',
+    body: 'Keep each event’s original IANA time zone alongside local viewer conversion, capacity limits, and manual RSVP lists.',
+  },
+  {
+    icon: Megaphone,
+    title: 'Announcements & Resources',
+    body: 'Pin updates, categorize guides, servers, voice links, and rules with strict http(s) URL validation.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Allowlist Privacy Export',
+    body: 'Private contacts, moderation notes, hidden profiles, and private events are excluded by design using an explicit allowlist.',
+  },
+  {
+    icon: HardDrive,
+    title: 'Local-First IndexedDB & Backups',
+    body: 'Your working data stays in your browser with versioned JSON export/import and safe schema validation.',
+  },
+  {
+    icon: Globe,
+    title: 'Free GitHub Pages Publishing',
+    body: 'Export a self-contained static HTML page or sanitized JSON snapshot — no paid servers, databases, or API keys.',
+  },
+];
+
+export function LandingPage({ onOpenApp, onOpenPublicDemo }: LandingPageProps) {
+  return (
+    <div className="landing">
+      <a href="#landing-main" className="skip-link">
+        Skip to main content
+      </a>
+
+      <header className="landing-nav">
+        <div className="brand-link">
+          <GuildIcon preset="shield" banner="nebula" />
+          <span>Guildly</span>
+        </div>
+        <nav className="landing-nav-links" aria-label="Primary links">
+          <a href="#features" className="btn btn-ghost btn-sm">
+            Features
+          </a>
+          <a href="#privacy" className="btn btn-ghost btn-sm">
+            Privacy
+          </a>
+          <a href="#quickstart" className="btn btn-ghost btn-sm">
+            Quick Start
+          </a>
+          <a
+            href="https://github.com/Patatatat/Guildly"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm"
+          >
+            <Code2 size={15} />
+            GitHub
+          </a>
+          <button type="button" className="btn btn-primary btn-sm" onClick={onOpenApp}>
+            Open Workspace
+          </button>
+        </nav>
+      </header>
+
+      <main id="landing-main" tabIndex={-1}>
+        <section className="landing-hero">
+          <div>
+            <span className="badge badge-public">
+              <ShieldCheck size={12} />
+              Open Source · MIT · Local-First MVP
+            </span>
+            <h1>One clean hub for your guild — without leaking private notes.</h1>
+            <p>
+              Guildly helps gaming groups, clubs, and online communities organize rosters, roles,
+              announcements, time-zone-aware events, and resources locally in the browser, then
+              publish a sanitized read-only guild page on GitHub Pages.
+            </p>
+            <div className="landing-cta-row">
+              <button type="button" className="btn btn-primary" onClick={onOpenApp}>
+                <LayoutDashboard size={16} />
+                Open Organizer Workspace
+              </button>
+              <button type="button" className="btn btn-emerald" onClick={onOpenPublicDemo}>
+                <Eye size={16} />
+                View Static Public Guild Demo
+              </button>
+              <a
+                href="https://github.com/Patatatat/Guildly"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                <Code2 size={16} />
+                Source on GitHub
+                <ExternalLink size={13} />
+              </a>
+            </div>
+          </div>
+
+          <div className="card form-stack" aria-label="Organizer and public page preview">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span className="nav-label" style={{ padding: 0, margin: 0 }}>
+                Live Split Model (Sample Preview)
+              </span>
+              <span className="badge badge-info">Placeholder SVG UI Preview</span>
+            </div>
+
+            <div className="card-elevated" style={{ borderColor: 'rgba(245, 158, 11, 0.45)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Lock size={14} color="#f59e0b" />
+                  Local Organizer Workspace
+                </strong>
+                <span className="badge badge-private">IndexedDB</span>
+              </div>
+              <ul style={{ margin: '0.55rem 0 0', paddingLeft: '1.15rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+                <li>6 sample members (1 hidden opt-out profile)</li>
+                <li>Private contact &amp; moderation notes</li>
+                <li>Private officer syncs &amp; draft announcements</li>
+              </ul>
+            </div>
+
+            <div style={{ textAlign: 'center', fontSize: '0.78rem', color: '#6ee7b7', fontWeight: 600 }}>
+              ↓ Explicit Allowlist Export (Preview Before Publish) ↓
+            </div>
+
+            <div className="card-elevated" style={{ borderColor: 'rgba(16, 185, 129, 0.45)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Globe size={14} color="#10b981" />
+                  Static Public Guild Page
+                </strong>
+                <span className="badge badge-public">GitHub Pages</span>
+              </div>
+              <ul style={{ margin: '0.55rem 0 0', paddingLeft: '1.15rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+                <li>5 public members &amp; configured roles</li>
+                <li>3 public events with preserved time zones</li>
+                <li>0 private contacts, notes, or hidden profiles</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="landing-section">
+          <h2>Built for small communities replacing scattered spreadsheets</h2>
+          <p className="landing-section-sub">
+            Keep everything an organizer needs in one fast, accessible static web app with zero
+            tracking and zero subscription costs.
+          </p>
+          <div className="card-grid">
+            {FEATURES.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <article key={feat.title} className="card">
+                  <div
+                    style={{
+                      width: '2.3rem',
+                      height: '2.3rem',
+                      borderRadius: 'var(--radius-md)',
+                      background: 'var(--accent-primary-soft)',
+                      color: '#a5b4fc',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginBottom: '0.75rem',
+                    }}
+                    aria-hidden="true"
+                  >
+                    <Icon size={18} />
+                  </div>
+                  <h3 style={{ margin: '0 0 0.35rem', fontSize: '1.05rem' }}>{feat.title}</h3>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    {feat.body}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="privacy" className="landing-section">
+          <div className="two-col-grid">
+            <div className="card form-stack">
+              <h2 className="card-title">
+                <ShieldCheck size={19} color="#10b981" />
+                Honest MVP Scope
+              </h2>
+              <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                Guildly v0.1 is a <strong>single-organizer, local-first</strong> web app. It does
+                not pretend to be a hosted multi-user SaaS.
+              </p>
+              <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                <li>No real-time multi-user sync or hosted database</li>
+                <li>No user accounts, OAuth login, or Discord bots</li>
+                <li>No live chat, push notifications, or telemetry</li>
+                <li>Public pages are static snapshots exported by the organizer</li>
+              </ul>
+            </div>
+
+            <div className="card form-stack">
+              <h2 className="card-title">
+                <Palette size={19} color="#818cf8" />
+                Visual Direction &amp; PlanVisual Status
+              </h2>
+              <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                Three visual directions — (A) Modern Gaming Guild Dashboard, (B) Friendly Community
+                Clubhouse, and (C) Minimal Event-and-Roster Organizer — are documented in{' '}
+                <a
+                  href="https://github.com/Patatatat/Guildly/blob/main/docs/design-decisions.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  docs/design-decisions.md
+                </a>
+                .
+              </p>
+              <p className="field-hint" style={{ margin: 0 }}>
+                Custom inline SVG marks and CSS gradient banners are currently active as labeled
+                placeholders because the PlanVisual MCP server was awaiting browser authorization in
+                the initial build session.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quickstart" className="landing-section">
+          <h2>Run locally or deploy your own guild page</h2>
+          <p className="landing-section-sub">
+            Requires Node.js 22+ and npm. No environment variables or API keys needed.
+          </p>
+          <div className="card form-stack">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
+              <Terminal size={17} aria-hidden="true" />
+              Local Setup Commands
+            </div>
+            <pre className="json-preview" style={{ maxHeight: 'none' }}>{`git clone https://github.com/Patatatat/Guildly.git
+cd Guildly
+npm install
+npm run dev          # start local workspace
+npm run test         # run unit, privacy canary, backup, db & E2E tests
+npm run build:pages  # build static bundle for GitHub Pages`}</pre>
+            <div className="header-actions">
+              <button type="button" className="btn btn-primary" onClick={onOpenApp}>
+                <Archive size={15} />
+                Try It in Your Browser
+              </button>
+              <a
+                href="https://github.com/Patatatat/Guildly/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                <BookOpen size={15} />
+                Read Documentation
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="landing-footer">
+        <span>Guildly · Open-source under the MIT License · Zero tracking or paid APIs</span>
+        <span style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+          <a href="https://github.com/Patatatat/Guildly" target="_blank" rel="noopener noreferrer">
+            Repository
+          </a>
+          <a
+            href="https://github.com/Patatatat/Guildly/blob/main/docs/licenses.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Licenses
+          </a>
+          <a
+            href="https://github.com/Patatatat/Guildly/blob/main/docs/design-decisions.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Design Decisions
+          </a>
+        </span>
+      </footer>
+    </div>
+  );
+}

@@ -8,16 +8,19 @@ import { AnnouncementsView } from './views/AnnouncementsView';
 import { BackupView } from './views/BackupView';
 import { DashboardView } from './views/DashboardView';
 import { EventsView } from './views/EventsView';
+import { LandingPage } from './views/LandingPage';
 import { PublicDemoPage } from './views/PublicDemoPage';
 import { PublishView } from './views/PublishView';
 import { ResourcesView } from './views/ResourcesView';
 import { RolesView } from './views/RolesView';
 import { RosterView } from './views/RosterView';
 
-type AppRoute = 'app' | 'public';
+type AppRoute = 'landing' | 'app' | 'public';
 
 function parseRoute(hash: string): AppRoute {
-  return hash === '#/public' ? 'public' : 'app';
+  if (hash === '#/app') return 'app';
+  if (hash === '#/public') return 'public';
+  return 'landing';
 }
 
 export function App() {
@@ -60,14 +63,24 @@ export function App() {
   }, []);
 
   const navigateRoute = (next: AppRoute) => {
-    window.location.hash = next === 'public' ? '#/public' : '#/app';
+    const hash = next === 'app' ? '#/app' : next === 'public' ? '#/public' : '#/';
+    window.location.hash = hash;
     setRoute(next);
   };
+
+  if (route === 'landing') {
+    return (
+      <LandingPage
+        onOpenApp={() => navigateRoute('app')}
+        onOpenPublicDemo={() => navigateRoute('public')}
+      />
+    );
+  }
 
   if (route === 'public') {
     return (
       <PublicDemoPage
-        onGoHome={() => navigateRoute('app')}
+        onGoHome={() => navigateRoute('landing')}
         onOpenApp={() => navigateRoute('app')}
       />
     );
@@ -142,7 +155,7 @@ export function App() {
         activeSection={section}
         onSelectSection={setSection}
         onOpenGuildSwitcher={() => setSwitcherOpen(true)}
-        onGoHome={() => setSection('dashboard')}
+        onGoHome={() => navigateRoute('landing')}
         onOpenPublicDemo={() => navigateRoute('public')}
       >
         {storageError && <div className="callout callout-warning">{storageError}</div>}
