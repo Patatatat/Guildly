@@ -7,17 +7,32 @@ import type { GuildWorkspace } from './types/workspace';
 import { AnnouncementsView } from './views/AnnouncementsView';
 import { DashboardView } from './views/DashboardView';
 import { EventsView } from './views/EventsView';
+import { PublicDemoPage } from './views/PublicDemoPage';
+import { PublishView } from './views/PublishView';
 import { ResourcesView } from './views/ResourcesView';
 import { RolesView } from './views/RolesView';
 import { RosterView } from './views/RosterView';
 
+type AppRoute = 'app' | 'public';
+
+function parseRoute(hash: string): AppRoute {
+  return hash === '#/public' ? 'public' : 'app';
+}
+
 export function App() {
+  const [route, setRoute] = useState<AppRoute>(() => parseRoute(window.location.hash));
   const [workspaces, setWorkspaces] = useState<GuildWorkspace[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [section, setSection] = useState<WorkspaceSection>('dashboard');
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [storageError, setStorageError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(parseRoute(window.location.hash));
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,6 +57,20 @@ export function App() {
       cancelled = true;
     };
   }, []);
+
+  const navigateRoute = (next: AppRoute) => {
+    window.location.hash = next === 'public' ? '#/public' : '#/app';
+    setRoute(next);
+  };
+
+  if (route === 'public') {
+    return (
+      <PublicDemoPage
+        onGoHome={() => navigateRoute('app')}
+        onOpenApp={() => navigateRoute('app')}
+      />
+    );
+  }
 
   const activeWorkspace = workspaces.find((ws) => ws.id === activeId) ?? workspaces[0];
 
@@ -85,7 +114,7 @@ export function App() {
         onSelectSection={setSection}
         onOpenGuildSwitcher={() => setSwitcherOpen(true)}
         onGoHome={() => setSection('dashboard')}
-        onOpenPublicDemo={() => setSection('dashboard')}
+        onOpenPublicDemo={() => navigateRoute('public')}
       >
         {storageError && <div className="callout callout-warning">{storageError}</div>}
         {section === 'roster' ? (
@@ -98,6 +127,8 @@ export function App() {
           <EventsView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
         ) : section === 'resources' ? (
           <ResourcesView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
+        ) : section === 'publish' ? (
+          <PublishView workspace={activeWorkspace} onUpdateWorkspace={handleSaveWorkspace} />
         ) : (
           <DashboardView
             workspace={activeWorkspace}

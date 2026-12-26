@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T18:00:00.000Z",
+  "source": "guildly-static-export",
+  "guild": {
+    "name": "Starlight Vanguard",
+    "description": "A chill co-op space RPG guild focused on weekly sector expeditions, crafting nights, and welcoming new pilots. All sample profiles are fictional.",
+    "category": "Co-op Space RPG",
+    "region": "North America / Global",
+    "timeZone": "America/Los_Angeles",
+    "icon": "star",
+    "banner": "nebula"
+  },
+  "roles": [
+    {
+      "id": "role_owner",
+      "name": "Owner",
+      "description": "Maintains the guild workspace, schedule, and static public overview.",
+      "color": "#f59e0b",
+      "sortOrder": 1
+    },
+    {
+      "id": "role_officer",
+      "name": "Officer",
+      "description": "Leads weekly expeditions, mentors recruits, and helps organize events.",
+      "color": "#6366f1",
+      "sortOrder": 2
+    },
+    {
+      "id": "role_moderator",
+      "name": "Moderator",
+      "description": "Helps keep sessions friendly, accessible, and aligned with community guidelines.",
+      "color": "#10b981",
+      "sortOrder": 3
+    },
+    {
+      "id": "role_member",
+      "name": "Member",
+      "description": "Active guild pilot participating in expeditions, crafting, and community runs.",
+      "color": "#38bdf8",
+      "sortOrder": 4
+    },
+    {
+      "id": "role_recruit",
+      "name": "Recruit",
+      "description": "New pilot getting oriented with starter guides and open-invite sessions.",
+      "color": "#a78bfa",
+      "sortOrder": 5
+    }
+  ],
+  "members": [
+    {
+      "id": "mem_aria",
+      "displayName": "Aria Vance",
+      "roleId": "role_owner",
+      "avatar": "AV",
+      "status": "active",
+      "preferredPlayTimes": "Thu & Sat evenings (PT)",
+      "bio": "Fleet coordinator and support-cruiser specialist who loves organizing low-stress progression nights.",
+      "profileLinks": [
+        {
+          "label": "Fleet Guide Collection",
+          "url": "https://example.com/starlight/aria-guides"
+        }
+      ]
+    },
+    {
+      "id": "mem_devon",
+      "displayName": "Devon Rook",
+      "roleId": "role_member",
+      "avatar": "DR",
+      "status": "active",
+      "preferredPlayTimes": "Late nights (PT)",
+      "bio": "Salvage crafter and hull engineer. Supplies repair kits before long sector pushes.",
+      "profileLinks": [
+        {
+          "label": "Crafting Sheet",
+          "url": "https://example.com/starlight/crafting-builds"
+        }
+      ]
+    },
+    {
+      "id": "mem_kei",
+      "displayName": "Kei Taniguchi",
+      "roleId": "role_recruit",
+      "avatar": "KT",
+      "status": "away",
+      "preferredPlayTimes": "Sunday afternoons (JST)",
+      "bio": "Brand-new scout pilot exploring asteroid anomalies and learning co-op formations."
+    },
+    {
+      "id": "mem_mina",
+      "displayName": "Mina Solis",
+      "roleId": "role_moderator",
+      "avatar": "MS",
+      "status": "active",
+      "preferredPlayTimes": "Weekends (GMT/BST)",
+      "bio": "Community welcoming host and outpost builder. Runs monthly screenshot showcases."
+    },
+    {
+      "id": "mem_tomas",
+      "displayName": "Tomas Kestrel",
+      "roleId": "role_officer",
+      "avatar": "TK",
+      "status": "active",
+      "preferredPlayTimes": "Tue–Thu evenings (ET)",
+      "bio": "Raid caller and navigation nerd. Always happy to explain boss mechanics to first-time pilots.",
+      "profileLinks": [
+        {
+          "label": "Navigation Notes",
+          "url": "https://example.com/starlight/nav-notes"
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann_s5_roadmap",
+      "title": "Season 5 Expedition Schedule Is Live",
+      "body": "Our weekly sector runs return every Saturday evening. Check the Events board for preserved time zones and starter loadout notes.",
+      "category": "Events",
+      "pinned": true,
+      "publishedAt": "2026-12-18T17:00:00.000Z"
+    },
+    {
+      "id": "ann_recruits",
+      "title": "Welcome New Winter Recruits",
+      "body": "New pilots joining this month are encouraged to pair up with an Officer during Sunday Orientation for ship upgrades and friendly tips.",
+      "category": "Roster",
+      "pinned": false,
+      "publishedAt": "2026-12-12T15:30:00.000Z"
+    },
+    {
+      "id": "ann_guidelines",
+      "title": "Updated Community Courtesy Reminder",
+      "body": "Keep runs welcoming for newcomers, share loot fairly using the agreed roll system, and respect posted time zones when RSVPing.",
+      "category": "Rules",
+      "pinned": false,
+      "publishedAt": "2026-12-05T12:00:00.000Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_citadel_run",
+      "title": "Nebula Citadel Co-op Raid",
+      "startAt": "2027-01-09T03:00:00.000Z",
+      "endAt": "2027-01-09T05:00:00.000Z",
+      "timeZone": "America/Los_Angeles",
+      "description": "Relaxed full-clear expedition targeting the Nebula Citadel boss wing. Beginner-friendly briefing begins 15 minutes before launch.",
+      "capacity": 8,
+      "attendance": {
+        "going": 2,
+        "maybe": 1,
+        "waitlist": 0
+      }
+    },
+    {
+      "id": "evt_sunday_orient",
+      "title": "New Pilot Orientation & Crafting Night",
+      "startAt": "2027-01-10T18:00:00.000Z",
+      "endAt": "2027-01-10T19:30:00.000Z",
+      "timeZone": "Europe/London",
+      "description": "Walk through starter hulls, crafting loops, and resource links together. Ideal for recruits and returning players.",
+      "capacity": 12,
+      "attendance": {
+        "going": 1,
+        "maybe": 0,
+        "waitlist": 1
+      }
+    },
+    {
+      "id": "evt_apac_salvage",
+      "title": "APAC Asteroid Salvage Cruise",
+      "startAt": "2027-01-17T06:00:00.000Z",
+      "endAt": "2027-01-17T08:00:00.000Z",
+      "timeZone": "Asia/Tokyo",
+      "description": "Casual mining and salvage convoy timed for APAC afternoon pilots. Bring cargo rigs or escort fighters.",
+      "capacity": 10,
+      "attendance": {
+        "going": 1,
+        "maybe": 0,
+        "waitlist": 0
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_rules",
+      "title": "Community Code of Conduct",
+      "url": "https://example.com/starlight/rules",
+      "category": "Rules",
+      "description": "Plain-language expectations for friendly runs, fair loot rolls, and welcoming comms.",
+      "pinned": true
+    },
+    {
+      "id": "res_handbook",
+      "title": "Pilot Starter Handbook",
+      "url": "https://example.com/starlight/handbook",
+      "category": "Guide",
+      "description": "Essential keybinds, starter ship loadouts, and expedition etiquette for new recruits.",
+      "pinned": true
+    },
+    {
+      "id": "res_voice",
+      "title": "Open Expedition Lobby (Demo Link)",
+      "url": "https://example.com/starlight/voice-lobby",
+      "category": "Voice Channel",
+      "description": "Placeholder voice link used in the fictional demo guild.",
+      "pinned": false
+    },
+    {
+      "id": "res_builds",
+      "title": "Season 5 Ship Build Archive",
+      "url": "https://example.com/starlight/builds",
+      "category": "Build Guide",
+      "description": "Community-tested cruiser, escort, and salvage loadouts.",
+      "pinned": false
+    }
+  ]
+}
